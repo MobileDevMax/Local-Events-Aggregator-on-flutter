@@ -1,0 +1,123 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(LocalEventsAggregatorApp());
+
+class LocalEventsAggregatorApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Local Events Aggregator',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: EventsListPage(),
+    );
+  }
+}
+
+class Event {
+  final String title;
+  final String date;
+  final String location;
+  final String description;
+
+  Event({
+    required this.title,
+    required this.date,
+    required this.location,
+    required this.description,
+  });
+}
+
+List<Event> sampleEvents = [
+  Event(
+    title: 'Music Festival',
+    date: '2026-05-20',
+    location: 'Central Park',
+    description: 'Enjoy live music performances from various artists.',
+  ),
+  Event(
+    title: 'Art Exhibition',
+    date: '2026-06-15',
+    location: 'City Art Gallery',
+    description: 'Explore contemporary art pieces from local artists.',
+  ),
+  Event(
+    title: 'Food Fair',
+    date: '2026-07-10',
+    location: 'Downtown Square',
+    description: 'Taste dishes from different cuisines around the world.',
+  ),
+];
+
+class EventsListPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Upcoming Events'),
+      ),
+      body: ListView.builder(
+        itemCount: sampleEvents.length,
+        itemBuilder: (context, index) {
+          final event = sampleEvents[index];
+          return ListTile(
+            title: Text(event.title),
+            subtitle: Text('${event.date} | ${event.location}'),
+            trailing: Icon(Icons.arrow_forward),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => EventDetailPage(event: event),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class EventDetailPage extends StatelessWidget {
+  final Event event;
+
+  EventDetailPage({required this.event});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(event.title),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              event.title,
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Date: ${event.date}',
+              style: TextStyle(fontSize: 16),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Location: ${event.location}',
+              style: TextStyle(fontSize: 16),
+            ),
+            SizedBox(height: 16),
+            Text(
+              event.description,
+              style: TextStyle(fontSize: 16),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
